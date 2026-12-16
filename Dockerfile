@@ -1,7 +1,7 @@
 # Pipeward container image: `docker run --rm -v "$PWD:/repo" pipeward scan . --format md`
 # Base image pinned by digest (multi-arch index) so a re-tagged upstream image
 # cannot change what is built; Dependabot (docker ecosystem) proposes updates.
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 LABEL org.opencontainers.image.title="pipeward" \
       org.opencontainers.image.description="Static security analyzer for CI/CD pipeline definitions" \
