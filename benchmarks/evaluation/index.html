@@ -1,0 +1,2665 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Static security analyzer for CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins, Azure Pipelines, Forgejo/Gitea) with attack-path analysis">
+      
+      
+        <meta name="author" content="Mohit Kumar">
+      
+      
+        <link rel="canonical" href="https://mk12002.github.io/pipeward/benchmarks/evaluation/">
+      
+      
+        <link rel="prev" href="../performance/">
+      
+      
+        <link rel="next" href="../comparison/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Real-world Evaluation - Pipeward</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#real-world-evaluation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Pipeward" class="md-header__button md-logo" aria-label="Pipeward" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pipeward
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Real-world Evaluation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mk12002/pipeward" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mk12002/pipeward
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Pipeward" class="md-nav__button md-logo" aria-label="Pipeward" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Pipeward
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mk12002/pipeward" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mk12002/pipeward
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proof and screenshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/detection-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/attack-paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attack Paths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Threat model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../threat-model/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methodology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methodology/owasp-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OWASP CI/CD Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-world Evaluation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-world Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#020-evaluation-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.0 evaluation (December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0 evaluation (December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-evaluation-changed-in-pipeward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evaluation changed in Pipeward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-wider-hunt-9162-popular-repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A wider hunt: 9,162 popular repositories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-targeted-sweep-the-top-repositories-of-135-well-known-organizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A targeted sweep: the top repositories of ~135 well-known organizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attack-paths-reviewed-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack paths, reviewed by hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responsible-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsible disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-evaluation-july-2026-historical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.0 evaluation (July 2026, historical)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.0 evaluation (July 2026, historical)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robustness-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robustness &amp; performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration-the-score-ranking-is-sensible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration: the score ranking is sensible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-calibration-bugs-this-dataset-caught-and-we-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two calibration bugs this dataset caught (and we fixed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-one-p0-pattern-class-worth-surfacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one P0 pattern class worth surfacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head-to-head-vs-zizmor-1270-same-inputs-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Head-to-head vs zizmor 1.27.0 (same inputs, offline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-notes/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/mk12002/pipeward/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/mk12002/pipeward/blob/main/CHANGELOG.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#020-evaluation-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.0 evaluation (December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0 evaluation (December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-evaluation-changed-in-pipeward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the evaluation changed in Pipeward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-wider-hunt-9162-popular-repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A wider hunt: 9,162 popular repositories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-targeted-sweep-the-top-repositories-of-135-well-known-organizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A targeted sweep: the top repositories of ~135 well-known organizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attack-paths-reviewed-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attack paths, reviewed by hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responsible-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsible disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-evaluation-july-2026-historical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.0 evaluation (July 2026, historical)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.0 evaluation (July 2026, historical)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robustness-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robustness &amp; performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration-the-score-ranking-is-sensible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration: the score ranking is sensible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-calibration-bugs-this-dataset-caught-and-we-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two calibration bugs this dataset caught (and we fixed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-one-p0-pattern-class-worth-surfacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one P0 pattern class worth surfacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head-to-head-vs-zizmor-1270-same-inputs-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Head-to-head vs zizmor 1.27.0 (same inputs, offline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="real-world-evaluation">Real-world evaluation<a class="headerlink" href="#real-world-evaluation" title="Permanent link">&para;</a></h1>
+<p>Pipeward is tested on the pipelines of well-known open-source projects, not
+only on its own fixtures. The goals: prove it works on real code at real scale
+on every CI system it supports, measure speed and robustness, and find false
+positives before users do. Every number on this page is reproducible with one
+command.</p>
+<p><strong>Responsible-use note.</strong> Nothing here claims any project is exploitable.
+Findings on real repositories are <em>pattern observations at a stated
+confidence</em>. No exploit was written, run or attempted, and scans make no
+network access. This page gives per-project totals but never points at a
+specific exploitable workflow; see <a href="#responsible-disclosure">Responsible disclosure</a>.</p>
+<h2 id="020-evaluation-december-2026">0.2.0 evaluation (December 2026)<a class="headerlink" href="#020-evaluation-december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="dataset">Dataset<a class="headerlink" href="#dataset" title="Permanent link">&para;</a></h3>
+<p>30 projects across <strong>all six supported CI systems</strong>, each pinned to an exact
+commit so the run is repeatable: 14 GitHub Actions projects (pytorch, next.js,
+react, grafana, terraform, node, cpython, home-assistant…), 5 GitLab CI projects
+on gitlab.com, gitlab.gnome.org and gitlab.freedesktop.org, 4 Jenkins projects,
+4 Azure Pipelines projects (vscode, dotnet/runtime, terminal…), and 3
+Forgejo/Gitea projects on Codeberg, code.forgejo.org and gitea.com. The
+corpus, with commit SHAs, is the <code>CORPUS</code> list in
+<a href="https://github.com/mk12002/pipeward/blob/main/scripts/realworld_eval.py"><code>scripts/realworld_eval.py</code></a>.</p>
+<h3 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h3>
+<p><strong>30 projects · 1041 pipeline files · 12.4 s total scan time · 2 files not parseable · 8 attack paths</strong></p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>CI system</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">P0</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+<th style="text-align: center;">Grade</th>
+<th style="text-align: right;">Scan time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/home-assistant/core">home-assistant/core</a></td>
+<td>github</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.88 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nodejs/node">nodejs/node</a></td>
+<td>github</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.37 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/python/cpython">python/cpython</a></td>
+<td>github</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0.21 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastapi/fastapi">fastapi/fastapi</a></td>
+<td>github</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.12 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ultralytics/ultralytics">ultralytics/ultralytics</a></td>
+<td>github</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.17 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/actions/runner">actions/runner</a></td>
+<td>github</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.10 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rust-lang/rust">rust-lang/rust</a></td>
+<td>github</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.04 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TanStack/query">TanStack/query</a></td>
+<td>github</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.03 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/flask">pallets/flask</a></td>
+<td>github</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.02 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pytorch/pytorch">pytorch/pytorch</a></td>
+<td>github</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">241</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">2.54 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td>
+<td>github</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.43 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/facebook/react">facebook/react</a></td>
+<td>github</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.28 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/grafana/grafana">grafana/grafana</a></td>
+<td>github</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">183</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">1.15 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hashicorp/terraform">hashicorp/terraform</a></td>
+<td>github</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.10 s</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.com/gitlab-org/gitlab-runner">gitlab-org/gitlab-runner</a></td>
+<td>gitlab</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.19 s</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.com/inkscape/inkscape">inkscape/inkscape</a></td>
+<td>gitlab</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0.04 s</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.com/fdroid/fdroidserver">fdroid/fdroidserver</a></td>
+<td>gitlab</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0.07 s</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.gnome.org/GNOME/gtk">GNOME/gtk</a></td>
+<td>gitlab</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0.05 s</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.freedesktop.org/mesa/mesa">freedesktop/mesa</a></td>
+<td>gitlab</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.04 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jenkinsci/jenkins">jenkinsci/jenkins</a></td>
+<td>jenkins</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0.04 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jenkinsci/pipeline-examples">jenkinsci/pipeline-examples</a></td>
+<td>jenkins</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0.00 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/kafka">apache/kafka</a></td>
+<td>jenkins</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.17 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/maven">apache/maven</a></td>
+<td>jenkins</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.05 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/azure-pipelines-yaml">microsoft/azure-pipelines-yaml</a></td>
+<td>azure</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0.01 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/vscode">microsoft/vscode</a></td>
+<td>azure</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">1.91 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/runtime">dotnet/runtime</a></td>
+<td>azure</td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">2.78 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/terminal">microsoft/terminal</a></td>
+<td>azure</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0.34 s</td>
+</tr>
+<tr>
+<td><a href="https://codeberg.org/forgejo/forgejo">forgejo/forgejo</a></td>
+<td>forgejo</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.13 s</td>
+</tr>
+<tr>
+<td><a href="https://code.forgejo.org/forgejo/runner">forgejo/runner</a></td>
+<td>forgejo</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">0.09 s</td>
+</tr>
+<tr>
+<td><a href="https://gitea.com/gitea/act_runner">gitea/act_runner</a></td>
+<td>gitea</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0.04 s</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>1041</strong></td>
+<td style="text-align: right;"><strong>67</strong></td>
+<td style="text-align: right;"><strong>816</strong></td>
+<td style="text-align: right;"><strong>1236</strong></td>
+<td style="text-align: right;"><strong>547</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"><strong>12.4 s</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CI system</th>
+<th style="text-align: right;">Files scanned</th>
+<th style="text-align: right;">Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>azure</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>forgejo</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">165</td>
+</tr>
+<tr>
+<td>gitea</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>github</td>
+<td style="text-align: right;">662</td>
+<td style="text-align: right;">2374</td>
+</tr>
+<tr>
+<td>gitlab</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>jenkins</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The grade is the weakest file's grade (one exploitable workflow is enough).
+"Files not parseable" are two files that are not valid YAML or Groovy pipelines
+(an unquoted <code>**/*.trx</code> glob that Azure's lenient parser accepts, and a Jenkins
+shared-library helper with no pipeline block). Each became a LOW <code>parse-error</code>
+note, as designed; no scan crashed.</p>
+<p><strong>Speed.</strong> 1,041 files in 12.4 s of scan time, including 211 Azure files from
+dotnet/runtime in 2.8 s. The slowest project took under 3 s.</p>
+<h3 id="what-the-evaluation-changed-in-pipeward">What the evaluation changed in Pipeward<a class="headerlink" href="#what-the-evaluation-changed-in-pipeward" title="Permanent link">&para;</a></h3>
+<p>The first run of this corpus exposed coverage gaps and false-positive
+classes. Each was fixed, and each has a regression test in
+<a href="https://github.com/mk12002/pipeward/blob/main/tests/test_realworld_regressions.py"><code>tests/test_realworld_regressions.py</code></a>
+that reproduces the real shape with inert content.</p>
+<p><strong>Coverage (false negatives):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Seen in</th>
+<th>Fix</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.gitignore</code> negation (<code>!.github</code>) was ignored, so <code>.*</code> hid every workflow</td>
+<td>nodejs/node</td>
+<td>Real gitignore semantics; canonical CI files are never hidden</td>
+<td>node: 0 → 50 files</td>
+</tr>
+<tr>
+<td>GitLab <code>include: local:</code> files were not scanned</td>
+<td>gitlab-org/gitlab-runner</td>
+<td>Follow local includes (globs, nesting), inheriting <code>workflow:</code> rules</td>
+<td>gitlab-runner: 1 → 17 files</td>
+</tr>
+<tr>
+<td>Azure pipelines outside <code>azure-pipelines*.yml</code> were not found</td>
+<td>vscode, dotnet/runtime, terminal</td>
+<td>YAML in pipeline directories is scanned when its content is Azure syntax</td>
+<td>Azure: 4 → 318 files</td>
+</tr>
+<tr>
+<td>Duplicate keys made the file unparseable</td>
+<td>inkscape</td>
+<td>Last value wins, as GitLab does; duplicates are reported</td>
+<td>parse failure → scanned</td>
+</tr>
+<tr>
+<td>Several <code>&lt;&lt;:</code> merge keys in one job were refused</td>
+<td>fdroidserver</td>
+<td>Merges applied in order, as GitLab does</td>
+<td>parse failure → scanned</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Precision (false positives):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Seen in</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>echo "$PASSWORD" \| docker login --password-stdin</code> reported as an echoed secret</td>
+<td>gitlab-runner</td>
+<td>A piped or redirected echo never reaches the log</td>
+</tr>
+<tr>
+<td><code>[[ $CI_COMMIT_REF_NAME =~ … ]]</code> reported as injection</td>
+<td>gitlab-runner</td>
+<td>No word splitting inside <code>[[ ]]</code></td>
+</tr>
+<tr>
+<td><code>image: $VAR</code> reported as a <code>:latest</code> image</td>
+<td>gitlab-runner</td>
+<td>Variables defined in the file are resolved; unknown ones are not judged</td>
+</tr>
+<tr>
+<td><code>git show &lt;head_sha&gt;</code> treated as checking out PR code</td>
+<td>react</td>
+<td>Only commands that bring code into the workspace count</td>
+</tr>
+<tr>
+<td>paths-filter's <code>true</code>/<code>false</code> outputs treated as attacker text</td>
+<td>terraform</td>
+<td>Only the <code>*_files</code> outputs are tainted</td>
+</tr>
+<tr>
+<td><code>pool: server</code> (agentless) reported as a self-hosted runner</td>
+<td>dotnet/runtime</td>
+<td>Agentless and hosted pools excluded</td>
+</tr>
+<tr>
+<td><code>ARTIFACT_NAME</code>, <code>ClientId</code>, vault-path mappings flagged as secrets</td>
+<td>vscode, dotnet, grafana</td>
+<td>Identifier-shaped names and multi-line values skipped (PEM private keys added)</td>
+</tr>
+<tr>
+<td>Artifacts extracted to <code>runner.temp</code> counted as workspace poisoning</td>
+<td>next.js, grafana</td>
+<td>Out-of-workspace downloads are data (LOW), not an attack path</td>
+</tr>
+<tr>
+<td>Artifacts built by <code>pull_request_target</code> base code counted as attacker-built</td>
+<td>pytorch</td>
+<td>Only <code>pull_request</code> builds, or a PR checkout before the upload, count</td>
+</tr>
+<tr>
+<td>Secrets + OIDC in one job corroborated each other into P0</td>
+<td>grafana, forgejo</td>
+<td>Corroboration needs a foothold, not only exposures</td>
+</tr>
+</tbody>
+</table>
+<p>Measured on this corpus: the coverage fixes raised the files scanned from 657
+to 1,041, and the precision fixes (including the hunt below) took P0 findings
+from 83 to 67 and attack paths from 15 to 8.</p>
+<h3 id="a-wider-hunt-9162-popular-repositories">A wider hunt: 9,162 popular repositories<a class="headerlink" href="#a-wider-hunt-9162-popular-repositories" title="Permanent link">&para;</a></h3>
+<p>To look for false positives beyond the pinned corpus, Pipeward scanned the
+<code>.github/</code> directories of <strong>9,162 popular public GitHub repositories</strong>
+(<strong>67,258 workflow files</strong>), found through the GitHub search API across star
+ranges and languages. The scan is static analysis of the YAML only — the
+clones are sparse and blob-less, limited to pipeline directories, with
+symlinks and hooks disabled; nothing from any repository is ever executed.
+<strong>1,796 repositories produced a P0/P1 signal</strong>, 73
+had a HIGH-confidence attack path and 11 a HIGH expression-injection finding. The
+highest-ranked results were reviewed by hand against the workflow source.</p>
+<p>The hunt had two outcomes. First, it was a precision exercise: most
+HIGH-looking results were protected in ways Pipeward did not yet recognise, so
+each became a <strong>false-positive class — nineteen in all</strong>, every one now fixed
+and pinned by <code>tests/test_hunt_regressions.py</code> (31 regression tests). The last
+four came from re-verifying the candidate findings a second time: results that
+scored HIGH but give an outside attacker little or nothing.</p>
+<p>Second, and unlike the earlier 943-repository pass, the wider hunt did surface
+a <strong>small number of genuine, outsider-exploitable expression-injection
+findings</strong> in third-party projects — attacker-controlled text (an issue title,
+a PR title, a comment body) flowing unquoted into a script
+step in a privileged workflow. Following
+<strong>responsible-disclosure practice, no project is named here and no detail is
+given</strong>: each goes privately to the affected maintainers first,
+and will stay unnamed until it is fixed or 90 days have passed. These are the
+findings Pipeward is designed to catch, found by the same ranking that keeps
+the false-positive classes below at HIGH no longer.</p>
+<table>
+<thead>
+<tr>
+<th>False-positive shape</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A boolean, id, SHA or number under an untrusted subtree (<code>pull_request.head.repo.fork</code>, <code>head.sha</code>, <code>pull_requests[0].number</code>) treated as injectable</td>
+<td>Typed leaves are not sources; account and repository names (restricted to <code>[A-Za-z0-9._-]</code>) are not either</td>
+</tr>
+<tr>
+<td><code>${{ toJSON(x) }}</code> as a bare JavaScript value in <code>github-script</code></td>
+<td>A JSON literal is inert JavaScript; inside quotes or a template literal it is still flagged</td>
+</tr>
+<tr>
+<td><code>ref: ${{ github.event.pull_request.head.sha }}</code> under <code>issue_comment</code></td>
+<td>That payload does not exist on the event; the checkout falls back to the default branch</td>
+</tr>
+<tr>
+<td><code>git fetch refs/pull/N/head:refs/pr/head</code> read only as git objects</td>
+<td>A fetch with no working-tree command anywhere in the job is not a checkout (<code>git merge-base</code> is not <code>git merge</code>)</td>
+</tr>
+<tr>
+<td>A fork guard inside an OR whose other branch runs only on a trusted event (<code>merge_group</code> OR <code>pull_request_target</code> AND same-repo)</td>
+<td>Each branch is judged against the workflow's real triggers</td>
+</tr>
+<tr>
+<td><code>if: github.event.workflow_run.event == 'push'</code></td>
+<td>Recognised as a guard: forks cannot push</td>
+</tr>
+<tr>
+<td>An attack path through a job gated to <code>OWNER</code>/<code>MEMBER</code>/<code>COLLABORATOR</code></td>
+<td>Guarded jobs give LOW-confidence, insider-only paths</td>
+</tr>
+<tr>
+<td>Label-gated (<code>ok-to-test</code>) and <code>environment:</code>-gated jobs</td>
+<td>Recognised as approval gates (also through <code>needs:</code>): MEDIUM confidence, still reported because of label TOCTOU and unverifiable environment rules</td>
+</tr>
+<tr>
+<td>PR code checked out into a subdirectory that no later step uses</td>
+<td>MEDIUM confidence with a note; still HIGH if any later step runs from or references it</td>
+</tr>
+<tr>
+<td>A URL field under an untrusted subtree (<code>clone_url</code>, <code>html_url</code>, <code>git_url</code>, <code>ssh_url</code>, <code>svn_url</code>) treated as injectable</td>
+<td>GitHub-assigned URL fields are not attacker-controlled free text; they are not sources</td>
+</tr>
+<tr>
+<td>A job disabled by <code>if: false</code> / <code>${{ false }}</code> still contributing an attack path</td>
+<td>A constant-false job is unreachable; its findings are marked not-reachable and raise no path</td>
+</tr>
+<tr>
+<td>An interpolation inside a <strong>quoted</strong> heredoc body (<code>&lt;&lt;'EOF'</code> / <code>&lt;&lt;"EOF"</code> / <code>&lt;&lt;\EOF</code>) flagged as a shell sink</td>
+<td>A quoted delimiter disables expansion, so the body is inert; an unquoted delimiter is still flagged</td>
+</tr>
+<tr>
+<td>An expression whose whole value is a comparison or boolean (<code>contains(title,'x')</code>, <code>head_ref == 'main'</code>) or a literal-only ternary (<code>cond &amp;&amp; 'a' \|\| 'b'</code>) treated as injectable</td>
+<td>Such an expression can only evaluate to a bounded value, never attacker text, so it is not a source; <code>format(...)</code> is still flagged</td>
+</tr>
+<tr>
+<td>A <code>workflow_run</code> trigger whose named upstream workflows are all in-repo and none has an untrusted trigger treated as attacker-reachable</td>
+<td>Demoted to trusted: a <code>workflow_run</code> is only as untrusted as the workflows that can start it; unknown upstreams stay untrusted</td>
+</tr>
+<tr>
+<td><code>github.event.head_commit.*</code> / <code>github.event.commits</code> reached via a job's other untrusted triggers</td>
+<td>That payload exists only on <code>push</code> (which needs write access); if no untrusted event that reaches the job carries it, it is not outsider-reachable</td>
+</tr>
+<tr>
+<td><code>github.event.workflow_run.pull_requests</code> treated as attacker-controlled</td>
+<td>Empty for fork pull requests (populated only for same-repo PRs, i.e. write access), so it is not outsider-controllable</td>
+</tr>
+<tr>
+<td><code>github.event.workflow_run.head_branch</code> under a <code>workflow_run</code> with an exact <code>branches:</code> filter</td>
+<td>The filter pins <code>head_branch</code> to one of a few constant names, so it cannot also carry a payload (a glob filter does not pin it and stays flagged)</td>
+</tr>
+<tr>
+<td><code>pull_request_review</code> / <code>pull_request_review_comment</code> treated as privileged</td>
+<td>GitHub gives fork PRs a read-only token and no secrets on these events, as on <code>pull_request</code>; only a self-hosted runner remains within reach</td>
+</tr>
+</tbody>
+</table>
+<p>Apart from the genuine findings now under private disclosure, the HIGH paths
+that remain after the fixes are deliberate "read the PR as data with privileged
+tooling" designs, which Pipeward correctly reports as the pattern and cannot
+prove safe statically.</p>
+<h3 id="a-targeted-sweep-the-top-repositories-of-135-well-known-organizations">A targeted sweep: the top repositories of ~135 well-known organizations<a class="headerlink" href="#a-targeted-sweep-the-top-repositories-of-135-well-known-organizations" title="Permanent link">&para;</a></h3>
+<p>A further sweep narrowed the lens to the most-watched repositories of about 135
+well-known organizations (cloud vendors, CNCF projects, major language and
+framework teams). Pipeward scanned <strong>4,257 of their repositories that have
+workflows — 33,122 pipeline files — with zero scan errors</strong>, and the
+highest-ranked results were read by hand against the source.</p>
+<p>The dominant outcome was confirmation on hard, real-world defensive code:
+nearly every flagged privileged workflow was in fact correctly guarded, by
+patterns Pipeward already models — an <code>environment:</code> approval gate for
+untrusted authors, a first-step <code>gh api .../collaborators/&lt;user&gt;/permission</code>
+check, a <code>workflow_run</code> chained only to a workflow whose <code>push</code> branches are
+created by a copy-PR bot after maintainer approval, or a checkout that pulls in
+only a data file and never runs fork code. Pipeward reported these at LOW/MEDIUM
+with the reason, which is the correct behaviour. The sweep surfaced one further
+outsider-reachable expression injection (narrow trigger, <code>issues: write</code> blast
+radius), handled under the same private-disclosure process above, and pointed at
+a few additional guard shapes worth modelling in future.</p>
+<h3 id="attack-paths-reviewed-by-hand">Attack paths, reviewed by hand<a class="headerlink" href="#attack-paths-reviewed-by-hand" title="Permanent link">&para;</a></h3>
+<p>Every reported path is at <strong>MEDIUM confidence or below</strong>. That is deliberate:
+these patterns are structurally dangerous but have a static/runtime gap a tool
+cannot close, so Pipeward surfaces them for a human to confirm rather than
+asserting a vulnerability. Each of the 8 paths was then checked against the
+source by hand:</p>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th style="text-align: right;">Count</th>
+<th>What it is</th>
+<th>On confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structurally real, <strong>mitigated on review</strong></td>
+<td style="text-align: right;">4</td>
+<td>A <code>workflow_run</code> job downloads an artifact built by a fork's <code>pull_request</code> workflow while holding secrets or a write token (the artifact-poisoning shape).</td>
+<td>In all four, the downloaded artifact is consumed as <strong>validated data</strong> or rendered by code from the <strong>trusted default branch</strong>, not executed. The content is a strict nix-store-path list (node), a GitHub-assigned integer PR number (kafka), a static site deployed to a preview URL but never run (fastapi), or a JSON file rendered by a trusted-branch script (react). Not currently exploitable; the MEDIUM confidence was doing its job.</td>
+</tr>
+<tr>
+<td>Deliberate design with mitigations</td>
+<td style="text-align: right;">3</td>
+<td>A privileged job intentionally checks out PR code (an AI reviewer, an eval bot, a hardened review pipeline) and mitigates by resetting files, guards or a separate directory.</td>
+<td>Mitigation present; not statically verifiable, so reported for a human.</td>
+</tr>
+<tr>
+<td>Over-approximation</td>
+<td style="text-align: right;">1</td>
+<td>A JSON-encoded file list interpolated into a github-script. JSON is a safe JavaScript literal, so this is likely not exploitable.</td>
+<td>Reported at MEDIUM confidence.</td>
+</tr>
+</tbody>
+</table>
+<p>The honest headline: on this corpus Pipeward found <strong>no confirmed-exploitable
+attack path</strong> — but every path it raised was a genuinely risky pattern worth a
+human's eyes, and three of the four artifact chains are one refactor away from
+exploitable (e.g. kafka's unquoted <code>PR_NUMBER=$PR_NUMBER python …</code> is safe only
+because the artifact holds a GitHub-assigned integer today). This is the
+intended behaviour of a MEDIUM-confidence finding: <em>verify this by hand</em>.</p>
+<h3 id="responsible-disclosure">Responsible disclosure<a class="headerlink" href="#responsible-disclosure" title="Permanent link">&para;</a></h3>
+<p>The 30-project pinned corpus above had no confirmed-exploitable path. The wider
+9,162-repository hunt did surface a small number of genuine, outsider-exploitable
+expression-injection findings, which is exactly why this page lists <strong>totals
+only and names no workflow</strong>: each goes privately through the
+affected project's security policy, and stays unnamed until it is fixed or 90
+days have passed. The principle is the one we follow ourselves: <strong>if you run
+Pipeward on real projects and confirm an exploitable finding, report it
+privately first</strong> and give maintainers time to fix it before publishing. A
+MEDIUM-confidence finding is a lead to verify, not a vulnerability to announce.</p>
+<h3 id="reproduce">Reproduce<a class="headerlink" href="#reproduce" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pipeward
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mk12002/pipeward<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>pipeward
+python<span class="w"> </span>scripts/realworld_eval.py<span class="w"> </span>--workdir<span class="w"> </span>/tmp/pipeward-corpus
+cat<span class="w"> </span>/tmp/pipeward-corpus/results.md
+</code></pre></div>
+<p>The script fetches only pipeline directories (sparse, blob-less clones at the
+pinned commits) and scans with default settings. <code>--pin</code> re-pins the corpus to
+each project's current default branch.</p>
+<hr />
+<h2 id="010-evaluation-july-2026-historical">0.1.0 evaluation (July 2026, historical)<a class="headerlink" href="#010-evaluation-july-2026-historical" title="Permanent link">&para;</a></h2>
+<p>Pipeward 0.1.0 was run against pipeline files from <strong>10 projects</strong> to
+validate robustness, calibration and output quality, and compared
+head-to-head with <a href="https://docs.zizmor.sh">zizmor</a> where the platforms
+overlap. The scores in this section use the 0.1.0 formula.</p>
+<h3 id="dataset_1">Dataset<a class="headerlink" href="#dataset_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Platform</th>
+<th>Pipeline files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pallets/flask, pallets/click</td>
+<td>GitHub Actions</td>
+<td>11</td>
+</tr>
+<tr>
+<td>tiangolo/fastapi</td>
+<td>GitHub Actions</td>
+<td>22</td>
+</tr>
+<tr>
+<td>psf/requests</td>
+<td>GitHub Actions</td>
+<td>8</td>
+</tr>
+<tr>
+<td>actions/runner</td>
+<td>GitHub Actions</td>
+<td>13</td>
+</tr>
+<tr>
+<td>spring-projects/spring-petclinic</td>
+<td>GitHub Actions</td>
+<td>3</td>
+</tr>
+<tr>
+<td>gitlab-org/gitlab-runner, gitlab-org/cli</td>
+<td>GitLab CI</td>
+<td>4</td>
+</tr>
+<tr>
+<td>gitlab-com/.../common-ci-tasks</td>
+<td>GitLab CI</td>
+<td>1</td>
+</tr>
+<tr>
+<td>jenkinsci/pipeline-examples</td>
+<td>Jenkins</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>66 real pipeline files across all three platforms.</strong></p>
+<h3 id="robustness-performance">Robustness &amp; performance<a class="headerlink" href="#robustness-performance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>66 files scanned in ~1.4s. Zero crashes.</strong> Real workflows include matrix
+  jobs, reusable-workflow calls, anchors, multi-document YAML, and a
+  deliberately-broken test fixture — all handled.</li>
+<li><strong>2 genuine parse failures</strong> degraded to LOW <code>R0</code> findings, never crashes: a
+  <code>.gitlab-ci.yml</code> test fixture with a duplicate key, and a Jenkins
+  global-library Groovy file with no pipeline block. Both are correct calls.</li>
+<li><strong>Redaction held: 0 secret-value leaks</strong> across JSON + HTML + SARIF +
+  Markdown on the entire dataset.</li>
+</ul>
+<h3 id="calibration-the-score-ranking-is-sensible">Calibration: the score ranking is sensible<a class="headerlink" href="#calibration-the-score-ranking-is-sensible" title="Permanent link">&para;</a></h3>
+<p>Pipeward scored well-maintained projects high and problematic ones low,
+with actionable findings driving every low score:</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Score</th>
+<th>Worst priority</th>
+<th>Character of findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gitlab-runner</td>
+<td>100</td>
+<td>—</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>glab-cli, jenkins-examples</td>
+<td>99</td>
+<td>P3</td>
+<td>one low-confidence note each</td>
+</tr>
+<tr>
+<td>flask, click</td>
+<td>95</td>
+<td>P2</td>
+<td>first-party pinning hygiene</td>
+</tr>
+<tr>
+<td>requests, common-ci-tasks</td>
+<td>85</td>
+<td>P1/P2</td>
+<td>pinning + permissions hygiene</td>
+</tr>
+<tr>
+<td>spring-petclinic</td>
+<td>27</td>
+<td>P1</td>
+<td>unverified downloads + broad permissions</td>
+</tr>
+<tr>
+<td>actions/runner</td>
+<td>0</td>
+<td>P1</td>
+<td>third-party pinning + broad-write on release jobs</td>
+</tr>
+<tr>
+<td>fastapi</td>
+<td>0</td>
+<td>P0</td>
+<td>secrets used in <code>workflow_run</code>-triggered jobs (P1 since 0.2.0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-calibration-bugs-this-dataset-caught-and-we-fixed">Two calibration bugs this dataset caught (and we fixed)<a class="headerlink" href="#two-calibration-bugs-this-dataset-caught-and-we-fixed" title="Permanent link">&para;</a></h3>
+<p>Running on real data — not fixtures — is what surfaced these. Both fixes ship
+in 0.1.0 with regression tests.</p>
+<ol>
+<li><strong>Over-escalation of hygiene into P0.</strong> Three <code>docker/*</code> actions pinned to
+   version tags in <code>actions/runner</code>'s <strong>manually-dispatched</strong> image-publish job
+   were corroborating up to <strong>P0</strong> (the merge-blocking bucket). P0 is meant for
+   <em>attacker-reachable</em> criticals — hygiene on a trusted-trigger job shouldn't
+   reach it. Fix: corroboration now floors at <strong>P1</strong> unless the job is
+   untrusted-reachable. Result: <code>actions/runner</code> P0s went <strong>6 → 0</strong>, its worst
+   is now a correct P1. (<code>test_corroboration_on_trusted_job_floors_at_p1_never_p0</code>)</li>
+<li><strong>Plaintext-secret false positives.</strong> High-entropy but structurally
+   non-secret values — <code>platforms: linux/amd64,linux/arm64</code>, artifact <code>name:</code>
+   fields, a <code>project-url:</code> — were flagged (correctly LOW/P3, but noisy). Fix:
+   a non-secret-key denylist plus rejecting path/list/URL-shaped values.
+   Result: plaintext-secret findings across the dataset went <strong>9 → 0</strong> with no
+   loss of genuine detections. (<code>test_non_secret_keys_not_flagged_as_plaintext</code>)</li>
+</ol>
+<p>Aggregate effect: dataset-wide priority mix improved from
+<code>P0:9 P1:27 P2:72 P3:30</code> to <strong><code>P0:3 P1:33 P2:72 P3:21</code></strong> — the three remaining
+P0s are a single genuinely-interesting true-positive class (below), not noise.</p>
+<h3 id="the-one-p0-pattern-class-worth-surfacing">The one P0 pattern class worth surfacing<a class="headerlink" href="#the-one-p0-pattern-class-worth-surfacing" title="Permanent link">&para;</a></h3>
+<p>In one project, three P0 findings flagged repository secrets used inside jobs
+triggered by <code>workflow_run</code>, all at <strong>MEDIUM confidence</strong>. <code>workflow_run</code> fires after another workflow completes —
+including workflows started by fork pull requests — so a secret-using job on
+that trigger is exactly the context class Pipeward is built to elevate. This
+is <em>not</em> a claim of exploitability: reachability depends on details static
+analysis can't fully prove (hence MEDIUM confidence), and the pattern is one
+the fastapi maintainers have already reviewed and suppressed for their own
+scanner. Pipeward's trigger-context lens simply re-surfaces it for a human to
+confirm — which is the intended behavior. (Since 0.2.0, secrets in such a job
+are P1 unless a foothold is present too; see above.)</p>
+<h3 id="head-to-head-vs-zizmor-1270-same-inputs-offline">Head-to-head vs zizmor 1.27.0 (same inputs, offline)<a class="headerlink" href="#head-to-head-vs-zizmor-1270-same-inputs-offline" title="Permanent link">&para;</a></h3>
+<p>zizmor is the strongest GitHub-only comparison. Run config-free on identical
+inputs:</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>zizmor</th>
+<th>Pipeward</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>flask, click, requests</td>
+<td>clean (inline <code># zizmor: ignore</code> in repo)</td>
+<td>85–95, hygiene only</td>
+<td>strong agreement</td>
+</tr>
+<tr>
+<td>spring-petclinic</td>
+<td>22 findings (7 high, 6 medium)</td>
+<td>13 findings (0 P0, 2 P1)</td>
+<td>both flag it; both agree it needs work</td>
+</tr>
+<tr>
+<td>actions/runner</td>
+<td><strong>230 findings</strong> (66 high)</td>
+<td><strong>81 findings</strong> (0 P0, 10 P1)</td>
+<td>philosophy divergence (below)</td>
+</tr>
+<tr>
+<td>GitLab / Jenkins files</td>
+<td><strong>"no audit was performed"</strong> — unsupported</td>
+<td>scanned all 8, scores 85–100</td>
+<td><strong>Pipeward-only capability</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three honest takeaways:</p>
+<ol>
+<li><strong>Directional agreement.</strong> Independently, both tools rank the same projects
+   healthy vs. problematic. That Pipeward flags what zizmor flags (unpinned
+   actions, missing/loose permissions on <code>actions/runner</code> and
+   <code>spring-petclinic</code>) is corroboration that it catches real issues, not noise.</li>
+<li><strong>Different calibration philosophy — by design.</strong> zizmor is lint-style: its
+   blanket policy makes <em>every</em> unpinned action (first-party included) an error,
+   producing 230 findings / 66 "high" on <code>actions/runner</code>. Pipeward
+   distinguishes first-party (P2 hygiene) from third-party (P1), reserves P0 for
+   attacker-reachable criticals, and produces 81 findings / 0 P0. The 2026
+   scanner-comparison study
+   (<a href="https://arxiv.org/html/2601.14455v2">arXiv:2601.14455</a>) documents exactly
+   this spread across tools (e.g. 125 vs 3,620 findings on one corpus) and
+   recommends layering complementary scanners — Pipeward is a
+   priority-first, multi-platform layer, not a zizmor replacement.</li>
+<li><strong>Platform breadth is a real, demonstrated gap.</strong> zizmor (and actionlint)
+   are GitHub-only; on the GitLab and Jenkins files here zizmor exits with <em>"no
+   audit was performed."</em> Pipeward scanned all of them through the same rule
+   set. For a shop running mixed CI, that is the deciding difference.</li>
+</ol>
+<h3 id="reproduce-it">Reproduce it<a class="headerlink" href="#reproduce-it" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>pc-eval<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>pc-eval
+<span class="k">for</span><span class="w"> </span>r<span class="w"> </span><span class="k">in</span><span class="w"> </span>pallets/flask<span class="w"> </span>pallets/click<span class="w"> </span>tiangolo/fastapi<span class="w"> </span>psf/requests<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>actions/runner<span class="w"> </span>spring-projects/spring-petclinic<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"https://github.com/</span><span class="nv">$r</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$r</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+<span class="k">done</span>
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://gitlab.com/gitlab-org/gitlab-runner
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://gitlab.com/gitlab-org/cli<span class="w"> </span>glab-cli
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/jenkinsci/pipeline-examples
+
+<span class="c1"># scan each; well-maintained repos score high, problematic ones low</span>
+<span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span>*/<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>pipeward<span class="w"> </span>scan<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span>--format<span class="w"> </span>md<span class="w"> </span>--out<span class="w"> </span><span class="s2">"reports/</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span>--quiet<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+<p>Pipeward version at evaluation: 0.1.0. zizmor version: 1.27.0.
+Third-party scan outputs are intentionally <strong>not</strong> committed to this repo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mohit Kumar — Apache-2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
